@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081a35">
+<title>برای گرم‌ترین آبی دنیای من | فرزانه</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#081a35;--blue:#173d66;--gold:#e8c982;--cream:#fff8e9}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Tahoma,Arial,sans-serif;background:radial-gradient(ellipse at 50% 8%,#31577e 0,#173657 35%,#081a35 78%);overflow-x:hidden}
+body:before{content:"✦      ·       ✧       ·       ✦       ·       ✧";position:fixed;top:20px;left:0;right:0;text-align:center;color:#f0d99f;opacity:.65;letter-spacing:7px;pointer-events:none}
+main{width:min(720px,92%);margin:auto;padding:55px 0 42px;text-align:center}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--gold);direction:ltr}
+.moon{font-size:30px;color:var(--gold)}
+h1{font-size:clamp(28px,6vw,46px);font-weight:500;line-height:1.7;margin:18px 0}
+h1 span{color:var(--gold)}
+.subtitle{font-size:16px;line-height:2;color:#dce7f1}
+button{font:inherit;cursor:pointer}
+.primary{margin-top:22px;border:1px solid var(--gold);border-radius:30px;padding:13px 25px;background:var(--gold);color:#102846;font-size:15px;box-shadow:0 8px 28px #0005}
+section{margin-top:65px}
+.section-label{font-size:12px;letter-spacing:2px;color:var(--gold);direction:ltr}
+h2{font-size:23px;font-weight:400;margin:12px 0 25px}
+.envelope-wrap{width:min(330px,86vw);height:220px;margin:15px auto 0;position:relative;perspective:900px;cursor:pointer}
+.envelope{position:absolute;inset:24px 0 0;background:#d7c49f;border-radius:6px;box-shadow:0 18px 45px #0007;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#f3e5c6,#bda77e);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:2}
+.paper{position:absolute;z-index:1;left:7%;width:86%;top:12px;height:175px;background:#fff9eb;color:#203955;padding:20px 10px;font-size:15px;line-height:2;box-shadow:0 2px 12px #0002;transition:transform .8s}
+.flap{position:absolute;inset:0 0 auto;height:125px;background:#e9d9b8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:4}
+.seal{position:absolute;z-index:5;left:50%;top:85px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#173d66;border:2px solid var(--gold);color:var(--gold);font-size:20px;transition:opacity .3s}
+.envelope-wrap.opened .flap{transform:rotateX(180deg);z-index:0}
+.envelope-wrap.opened .paper{transform:translateY(-135px);transition-delay:.3s}
+.envelope-wrap.opened .seal{opacity:0}
+.hint{font-size:13px;color:#c9d8e6;margin:18px 0}
+.letter{display:none;margin:30px auto 0;text-align:right;background:linear-gradient(145deg,#fff9eb,#f2e6cf);color:#1b3150;border:1px solid #dfc58b;border-radius:16px;padding:clamp(20px,5vw,38px);box-shadow:0 18px 55px #0006;line-height:2.25;font-size:15px}
+.letter.show{display:block;animation:fade .7s}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.letter h3{text-align:center;color:#173d66;font-size:22px;font-weight:500;margin:0 0 22px}
+.letter p{margin:0 0 15px}
+.signature{text-align:left;margin-top:24px;color:#173d66}
+.surprise{margin:30px auto 0;border:1px solid var(--gold);background:transparent;color:#f4dfae;border-radius:28px;padding:11px 22px}
+.hidden-note{display:none;margin:20px auto 0;line-height:2;color:#f4dfae}
+.hidden-note.show{display:block;animation:fade .7s}
+footer{margin-top:55px;color:#b9c9d9;font-size:12px}
+@media(max-width:420px){main{padding-top:45px}.letter{font-size:14px;line-height:2.15}}
+</style>
+</head>
+<body>
+<main>
+  <div class="moon">☾ ✦</div>
+  <div class="kicker">A CHRISTMAS LETTER FOR MY WARMEST BLUE</div>
+  <h1>برای کسی که<br><span>آبیِ گرمِ دنیای منه</span></h1>
+  <p class="subtitle">یه تکه از دلم، برای تو فرزانه.<br>با عشق، از طرف لینا ♡</p>
+  <button class="primary" onclick="document.getElementById('letterSection').scrollIntoView({behavior:'smooth'})">نامه‌ات رو باز کن ♡</button>
+
+  <section id="letterSection">
+    <div class="section-label">SOMETHING FROM MY HEART</div>
+    <h2>یه نامه‌ی کوچیک از لینا برای تو...</h2>
+    <div class="envelope-wrap" id="env" role="button" tabindex="0" aria-label="باز کردن پاکت نامه" onclick="openLetter()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLetter()}">
+      <div class="envelope">
+        <div class="paper">برای گرم‌ترین آبی دنیای من،<br><span style="color:#9a7840">با کلی عشق، لینا ♡</span></div>
+        <div class="flap"></div><div class="seal">✦</div>
+      </div>
+    </div>
+    <p class="hint" id="hint">روی پاکت بزن تا نامه‌ات باز بشه ♡</p>
+
+    <article class="letter" id="letter">
+      <h3>کریسمست مبارک، آبی‌ترینِ من 💙</h3>
+      <p>فرزانه‌ی خودم،</p>
+      <p>می‌دونی؟ اگه قرار بود برای کریسمس فقط یک آرزو داشته باشم، احتمالاً آرزوم این بود که دنیا کمی بیشتر با تو مهربون باشه؛ روزهاش بهت سخت نگیرن، دلت کمتر خسته بشه و زندگی به اندازه‌ی تمام قشنگی‌هایی که توی وجودت داری، قشنگی بهت برگردونه.</p>
+      <p>گاهی فکر می‌کنم چقدر عجیبه که بعضی آدما، بی‌اینکه خودشون بدونن، تبدیل به یه قسمت خیلی مهم از زندگی آدم می‌شن. درست مثل تو. تو فقط یه اسم توی فهرست آدم‌های زندگی من نیستی، فری؛ تو کلی خاطره‌ای، کلی لبخندی، کلی حرف نگفته‌ای و یه عالمه حس قشنگی که شاید هیچ‌وقت نتونم تمام و کمال با کلمه‌ها توضیحشون بدم.</p>
+      <p>من از اون آدم‌هایی نیستم که به‌سادگی برای هرکسی جایگاه ویژه‌ای توی قلبشون باز کنن؛ اما تو یه جوری شدی که حتی فکر کردن به بودنت هم برام دوست‌داشتنیه. حتی جزئیات کوچیکت، حتی چیزهایی که شاید خودت هیچ‌وقت بهشون توجه نکنی، برای من بخشی از قشنگیِ فرزانه بودن توئه.</p>
+      <p>امسال ازت می‌خوام یکم بیشتر با خودت مهربون باشی. وقتی همه‌چیز طبق برنامه‌ات پیش نمی‌ره، خودتو بابتش سرزنش نکنی. وقتی خسته‌ای، به خودت اجازه‌ی استراحت بدی و یادت نره که ارزش تو هیچ‌وقت به میزان کارهایی که انجام می‌دی یا روزهایی که پرانرژی هستی وابسته نیست. تو حتی در معمولی‌ترین حالت خودت هم برای من فوق‌العاده عزیزی.</p>
+      <p>کاش گاهی می‌تونستی خودتو از چشم من ببینی؛ شاید اون‌وقت می‌فهمیدی چقدر قشنگی، چقدر بودنت ارزشمنده و چقدر بیشتر از چیزی که فکر می‌کنی دوست‌داشتنی‌ای. یکی از قشنگ‌ترین اتفاق‌های زندگی من، شناختن تو بوده، فری.</p>
+      <p>دلم می‌خواد امسال برات پر باشه از اتفاق‌هایی که هنوز جرئت نکردی آرزوشون کنی؛ از خبرهای خوبی که بی‌هوا لبخند میارن روی لبت، از موفقیت‌هایی که بهت ثابت می‌کنن تلاش‌هات بی‌نتیجه نمونده و از روزهایی که شبشون با رضایت از خودت به پایان می‌رسه.</p>
+      <p>امیدوارم تمام آرزوهایی که ته دلت نگه داشتی، یکی‌یکی راهشون رو به سمتت پیدا کنن. امیدوارم دنیا باهات مهربون باشه، خنده‌هات از ته دل باشن و همیشه دلیل‌های زیادی برای ذوق کردن داشته باشی.</p>
+      <p>ممنونم که گرم‌ترین آبی دنیای منی؛ از همون آبی‌های عمیق و گرمی که آدم دلش نمی‌خواد هیچ‌وقت ازشون چشم برداره. من خیلی بیشتر از چیزی که کلمه‌ها می‌تونن توضیح بدن دوستت دارم.</p>
+      <div class="signature">با تمام عشق و مهر دنیا،<br><b>لینای تو ♡</b></div>
+    </article>
+    <button class="surprise" onclick="document.getElementById('wish').classList.toggle('show')">یه آرزوی مخفی فقط برای تو ✧</button>
+    <p class="hidden-note" id="wish">کاش هرچی قشنگی توی دنیاست، یه جوری راهشو پیدا کنه سمت تو؛ کاش امسال بارها و بارها از خوشحالی ذوق کنی و هیچ‌وقت یادت نره که چقدر عزیزی. کریسمست مبارک، آبی‌ترینم. 💙</p>
+  </section>
+  <footer>برای فرزانه، با عشق از طرف لینا <span style="color:#e8c982">✦</span> Christmas</footer>
+</main>
+<script>
+function openLetter(){
+  document.getElementById('env').classList.add('opened');
+  setTimeout(()=>{
+    document.getElementById('letter').classList.add('show');
+    document.getElementById('hint').textContent='اینم یه تیکه از دلِ لینا برای تو ♡';
+    document.getElementById('letter').scrollIntoView({behavior:'smooth',block:'start'});
+  },650);
+}
+</script>
+</body></html>
